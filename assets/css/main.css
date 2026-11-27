@@ -1270,3 +1270,108 @@ section,
 .starter-section {
   /* Add your styles here */
 }
+
+/*--------------------------------------------------------------
+# Advertisement Banner
+--------------------------------------------------------------*/
+.ad-banner {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  background-color: rgba(26, 26, 26, 0.95);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  animation: slideIn 0.5s ease-out;
+  max-width: 320px;
+  border: 1px solid var(--accent-color);
+}
+
+.ad-banner a {
+  display: block;
+  padding: 10px;
+}
+
+.ad-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  transition: transform 0.3s ease;
+}
+
+.ad-banner a:hover img {
+  transform: scale(1.02);
+}
+
+.close-ad-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: rgba(39, 167, 118, 0.9);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+  padding: 0;
+}
+
+.close-ad-btn:hover {
+  background-color: rgba(39, 167, 118, 1);
+  transform: rotate(90deg);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 1199px) {
+  .ad-banner {
+    top: 70px;
+    right: 10px;
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ad-banner {
+    max-width: 240px;
+    top: 70px;
+    right: 10px;
+  }
+  
+  .close-ad-btn {
+    width: 26px;
+    height: 26px;
+    font-size: 20px;
+  }
+}
