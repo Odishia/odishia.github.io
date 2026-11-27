@@ -64,6 +64,14 @@
     </head>
 
     <body class="index-page">
+        <!-- Advertisement Banner -->
+        <div id="ad-banner" class="ad-banner">
+            <button id="close-ad" class="close-ad-btn" aria-label="Zamknij reklamę">&times;</button>
+            <a href="https://rojv.pl" target="_blank" rel="noopener noreferrer">
+                <img src="https://rojv.pl/site/img/og.png" alt="Rojv Hub: panel dodatków do Margonem" />
+            </a>
+        </div>
+
         <header id="header" class="header d-flex align-items-center sticky-top">
             <div
                 class="container-fluid position-relative d-flex align-items-center justify-content-between"
@@ -384,5 +392,23 @@
 
         <!-- Main JS File -->
         <script src="assets/js/main.js"></script>
+
+        <!-- Ad Banner Close Script -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const adBanner = document.getElementById('ad-banner');
+                const closeBtn = document.getElementById('close-ad');
+                
+                // Close button functionality
+                closeBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    adBanner.style.animation = 'slideOut 0.3s ease-out forwards';
+                    setTimeout(function() {
+                        adBanner.style.display = 'none';
+                    }, 300);
+                });
+            });
+        </script>
     </body>
 </html>
